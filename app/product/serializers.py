@@ -5,12 +5,30 @@ from app.product.models import Category, Types, ProductImage, Product
 class CategorySerializers(serializers.ModelSerializer):
     class Meta:
         model = Category
-        fields = ['id', 'title', 'image', 'crated_at']
+        fields = ['id', 'title', 'image', 'crated_at', 'uuid']
+
+class CategoryCreateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Category
+        fields = [
+            'title', 'image', 
+            'created_at', 'uuid'
+        ]
+
 
 class TypesSerilaizers(serializers.ModelSerializer):
     class Meta:
         model = Types
         fields = ['id', 'title', 'description', 'category', 'crated_at']
+
+class TypesCreateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Types
+        fields = [
+            'title', 'description', 
+            'created_at','category'
+        ]
+
 
 class ProductImageSerializer(serializers.ModelSerializer):
     image = serializers.SerializerMethodField()
@@ -45,7 +63,7 @@ class ProductCreateSerializer(serializers.ModelSerializer):
         model = Product
         fields = [
             'title', 'description', 'types_product',
-             'category','price', 'uuid', 'is_active'
+            'category','price', 'uuid', 'is_active'
         ]
 
     def validate_price(self, value : str):

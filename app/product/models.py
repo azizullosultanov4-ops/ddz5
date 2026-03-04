@@ -10,6 +10,11 @@ class Category(models.Model):
         upload_to="category",
         verbose_name='Фото'
     )
+    uuid = models.UUIDField(
+        default=uuid.uuid4,
+        editable=False,
+        unique=True,
+    )
     crated_at = models.DateTimeField(
         auto_now_add=True
     )
@@ -27,6 +32,7 @@ class Types(models.Model):
         verbose_name='Название'
     )
     description = models.TextField()
+    
     category = models.ForeignKey(
         Category, on_delete=models.CASCADE,
         related_name='category_type'
