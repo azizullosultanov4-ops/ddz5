@@ -11,13 +11,15 @@ class Category(models.Model):
         verbose_name='Фото'
     )
     uuid = models.UUIDField(
-        default=uuid.uuid4,
-        editable=False,
+        default=uuid.uuid4, 
         unique=True,
+        editable=False
     )
+
     crated_at = models.DateTimeField(
         auto_now_add=True
     )
+
 
     def __str__(self):
         return self.title
