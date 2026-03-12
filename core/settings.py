@@ -43,7 +43,8 @@ INSTALLED_APPS = [
 
     #app
     "app.product",
-    "app.users"
+    "app.users", 
+    "django_filters"
 ]
 
 AUTH_USER_MODEL = 'users.User'
@@ -133,3 +134,11 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+REST_FRAMEWORK = {
+    "DEFAULT_FILTER_BACKENDS": [
+        "django_filters.rest_framework.DjangoFilterBackend",
+        "rest_framework.filters.SearchFilter",
+        "rest_framework.filters.OrderingFilter",
+    ],
+}
